@@ -1,7 +1,7 @@
-## Scyther
+## Scyther | 🦗
 
 
-### 💡 Por que o Scyther foi criado?
+### Por que o Scyther foi criado?
 
 A maioria dos scripts de *debloat* disponíveis atualmente age como uma "caixa-preta": aplicam dezenas de alterações agressivas no registro de uma só vez, sem verificar a saúde do sistema antes e sem oferecer um caminho seguro para desfazer as mudanças caso algo dê errado.
 
@@ -22,7 +22,7 @@ O **Scyther** nasceu para ser uma alternativa **modular, transparente e segura**
 - [ ] **Fase 4: CLI & Interface** (Menu interativo no `scyther.ps1` e geração de `logs/`)
 - [ ] **Fase 5: Testes & Release v1.0** (Validação em VMs Windows 10/11)
 
-## ⚔️ Perfis de Otimização (`config/profiles.json`)
+## Perfis de Otimização (`config/profiles.json`)
 
 O Scyther não aplica alterações genéricas. Você escolhe o nível de intervenção de acordo com o uso da sua máquina:
 
@@ -36,12 +36,12 @@ O Scyther não aplica alterações genéricas. Você escolhe o nível de interve
 
 ### Detalhamento dos Perfis
 
-#### 1. `CleanOnly` (Apenas Limpeza)
+#### 1. `CleanOnly`
 Ideal para quem **não quer alterar configurações do Windows**, mas precisa liberar espaço em disco e resolver lentidões causadas por acúmulo de lixo digital.
 * **O que faz:** Limpa arquivos temporários do usuário e do sistema (`%TEMP%`, `Prefetch`), esvazia caches de atualizações antigas do Windows Update, limpa o cache de DNS e remove logs obsoletos.
 * **O que mantém:** Todos os aplicativos instalados, serviços e configurações visuais permanecem intactos.
 
-#### 2. `Safe/Work` (Seguro / Trabalho)
+#### 2. `Safe/Work`
 Projetado para **computadores de uso diário, estudo ou trabalho corporativo**, onde a estabilidade e a compatibilidade com periféricos e softwares são prioridades.
 * **O que faz:**
   * Remove apenas aplicativos pré-instalados claramente dispensáveis (jogos promocionais, notícias, clima, dicas).
@@ -49,7 +49,7 @@ Projetado para **computadores de uso diário, estudo ou trabalho corporativo**, 
   * Desativa tarefas agendadas de rastreamento em segundo plano.
 * **O que mantém:** Microsoft Store, Calculadora, Ferramenta de Captura, suporte a impressoras, Bluetooth, Xbox Game Bar (útil para gravação de tela) e recursos de rede/VPN.
 
-#### 3. `Gaming Performance` (Desempenho Máximo)
+#### 3. `Gaming Performance`
 Voltado para **máquinas focadas em jogos, renderização ou hardware mais modesto**, onde cada megabyte de RAM e ciclo de CPU fazem diferença.
 * **O que faz:**
   * Aplica tudo do perfil `Safe/Work`.
@@ -58,7 +58,7 @@ Voltado para **máquinas focadas em jogos, renderização ou hardware mais modes
   * Ajusta prioridades de agendamento do processador e plano de energia para **Alto Desempenho**, reduzindo *stuttering* e latência de entrada.
 * **Aviso:** Como realiza cortes mais profundos, o Scyther aciona obrigatoriamente o módulo `Rollback.psm1` antes da execução para garantir que você possa restaurar qualquer recurso caso sinta falta.
 
-* ## 🏗️ Arquitetura do Projeto
+## Arquitetura do Projeto | 🔧
 
 O Scyther foi projetado de forma **modular**, separando a lógica de execução, as regras de configuração e os mecanismos de segurança:
 
@@ -84,3 +84,15 @@ scyther/
 * **`logs/` (Rastreabilidade):** Registra cada ação executada com data, hora e status, garantindo transparência total após o término do processo.
 
 ## Como Instalar?
+
+> **Requisitos:** Windows 10 ou Windows 11 (x64) e **PowerShell 5.1+** aberto como **Administrador**.
+
+### Instalação
+1. Abra o **PowerShell como Administrador**.
+2. Cole o comando abaixo e pressione `Enter`:
+
+```powershell
+irm "[https://raw.githubusercontent.com/n1nh0zk/scyther/main/install.ps1](https://raw.githubusercontent.com/n1nh0zk/scyther/main/install.ps1)" | iex
+
+🚨|Antes de executar, você pode inspecionar o código completo do instalador no arquivo install.ps1. Para desinstalar e remover o comando scyther a qualquer momento, execute scyther -Uninstall.
+ 
