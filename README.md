@@ -12,7 +12,7 @@ O **Scyther** nasceu para ser uma alternativa **modular, transparente e segura**
 * **Otimização Sob Medida:** Em vez de uma solução única e destrutiva, oferece perfis específicos para cada necessidade — desde trabalho seguro (`Safe/Work`) até máximo desempenho (`Gaming Performance`) ou apenas limpeza (`CleanOnly`).
 * **Previsibilidade e Auditoria:** Permite simular alterações antes de aplicá-las (`-DryRun`) e gera relatórios detalhados de tudo o que foi modificado (`logs/`).
 
-### 🚧 Status do Projeto & Roadmap
+### Status do Projeto & Roadmap | 🏗️
 
 > **Nota:** O Scyther encontra-se atualmente na fase de **arquitetura e planejamento**. O código-fonte dos módulos está sendo desenvolvido seguindo os pilares abaixo.
 
@@ -94,5 +94,5 @@ scyther/
 ```powershell
 irm "[https://raw.githubusercontent.com/n1nh0zk/scyther/main/install.ps1](https://raw.githubusercontent.com/n1nh0zk/scyther/main/install.ps1)" | iex
 
-🚨|Antes de executar, você pode inspecionar o código completo do instalador no arquivo install.ps1. Para desinstalar e remover o comando scyther a qualquer momento, execute scyther -Uninstall.
+🚨 | Antes de executar, você pode inspecionar o código completo do instalador no arquivo install.ps1. Para desinstalar e remover o comando scyther a qualquer momento, execute scyther -Uninstall.
  
