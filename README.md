@@ -95,4 +95,14 @@ scyther/
 irm "[https://raw.githubusercontent.com/n1nh0zk/scyther/main/install.ps1](https://raw.githubusercontent.com/n1nh0zk/scyther/main/install.ps1)" | iex
 
 🚨 | Antes de executar, você pode inspecionar o código completo do instalador no arquivo install.ps1. Para desinstalar e remover o comando scyther a qualquer momento, execute scyther -Uninstall.
+
+## Comandos Básicos
+
+Após a instalação, basta digitar scyther em qualquer janela do terminal:
+
+scyther                           # Abre o menu interativo
+scyther -Profile SafeWork -DryRun # Simula as mudanças sem alterar o PC
+scyther -Profile CleanOnly        # Apenas limpa temporários e cache
+scyther -Rollback                 # Desfaz as alterações aplicadas
+
  
