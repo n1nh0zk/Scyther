@@ -1,0 +1,127 @@
+{
+  "version": "2.1.0",
+  "project": "Scyther",
+  "resources": [
+    {
+      "id": "registro-br-whois",
+      "name": "Registro.br RDAP / Consulta",
+      "category": "dominios-dns",
+      "region": "BR",
+      "opsec": ["PASSIVO", "SEM LOGIN"],
+      "description": "Consulta titularidade publica, servidores DNS e datas de dominios .br",
+      "url": "https://registro.br/tecnologia/ferramentas/whois/",
+      "url_template": "https://registro.br/tecnologia/ferramentas/whois/?fqdn={target}",
+      "tags": ["dominio", "whois", "dns", "br", "phishing"]
+    },
+    {
+      "id": "crt-sh",
+      "name": "crt.sh (Certificate Transparency)",
+      "category": "dominios-dns",
+      "region": "GLOBAL",
+      "opsec": ["PASSIVO", "SEM LOGIN"],
+      "description": "Historico de certificados SSL/TLS emitidos e descoberta de subdominios",
+      "url": "https://crt.sh/",
+      "url_template": "https://crt.sh/?q=%25.{target}",
+      "tags": ["ssl", "tls", "certificado", "subdominio", "infraestrutura"]
+    },
+    {
+      "id": "dnsdumpster",
+      "name": "DNSDumpster",
+      "category": "dominios-dns",
+      "region": "GLOBAL",
+      "opsec": ["PASSIVO", "SEM LOGIN"],
+      "description": "Mapeamento de registros DNS, servidores MX/NS e estrutura de rede de dominios",
+      "url": "https://dnsdumpster.com/",
+      "url_template": null,
+      "tags": ["dns", "subdominio", "mx", "infraestrutura"]
+    },
+    {
+      "id": "securitytrails",
+      "name": "SecurityTrails",
+      "category": "dominios-dns",
+      "region": "GLOBAL",
+      "opsec": ["PASSIVO", "API GRATUITA"],
+      "description": "Historico de registros DNS, alteracoes de IP e subdominios associados",
+      "url": "https://securitytrails.com/",
+      "url_template": "https://securitytrails.com/domain/{target}/dns",
+      "tags": ["dns", "historico", "ip", "infraestrutura"]
+    },
+    {
+      "id": "urlscan-io",
+      "name": "urlscan.io",
+      "category": "phishing-malware",
+      "region": "GLOBAL",
+      "opsec": ["API GRATUITA"],
+      "description": "Inspecao de URLs, capturas, requisicoes HTTP e rastreamento de infraestrutura suspeita",
+      "url": "https://urlscan.io/",
+      "url_template": "https://urlscan.io/search/#q=domain:{target}",
+      "tags": ["phishing", "url", "sandbox", "http", "fraude"]
+    },
+    {
+      "id": "virustotal",
+      "name": "VirusTotal",
+      "category": "phishing-malware",
+      "region": "GLOBAL",
+      "opsec": ["API GRATUITA"],
+      "description": "Reputacao agregada de dominios, IPs, URLs e hashes em motores de seguranca",
+      "url": "https://www.virustotal.com/",
+      "url_template": "https://www.virustotal.com/gui/domain/{target}",
+      "tags": ["malware", "phishing", "reputacao", "hash", "ip"]
+    },
+    {
+      "id": "abuseipdb",
+      "name": "AbuseIPDB",
+      "category": "phishing-malware",
+      "region": "GLOBAL",
+      "opsec": ["PASSIVO", "API GRATUITA"],
+      "description": "Verificacao de historico de denuncias e comportamento malicioso de enderecos IP",
+      "url": "https://www.abuseipdb.com/",
+      "url_template": "https://www.abuseipdb.com/check/{target}",
+      "tags": ["ip", "abuso", "reputacao", "bruteforce", "spam"]
+    },
+    {
+      "id": "receita-cnpj",
+      "name": "Receita Federal - Consulta CNPJ",
+      "category": "dados-publicos-br",
+      "region": "BR",
+      "opsec": ["PASSIVO", "SEM LOGIN"],
+      "description": "Emissao de Comprovante de Inscricao e de Situacao Cadastral de empresas no Brasil",
+      "url": "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp",
+      "url_template": null,
+      "tags": ["cnpj", "empresa", "br", "fraude", "due-diligence"]
+    },
+    {
+      "id": "portal-transparencia",
+      "name": "Portal da Transparencia (CGU)",
+      "category": "dados-publicos-br",
+      "region": "BR",
+      "opsec": ["PASSIVO", "SEM LOGIN"],
+      "description": "Consulta publica de gastos, contratos, convenios e sancoes federais no Brasil",
+      "url": "https://portaldatransparencia.gov.br/",
+      "url_template": null,
+      "tags": ["governo", "transparencia", "contratos", "br", "publico"]
+    },
+    {
+      "id": "haveibeenpwned",
+      "name": "Have I Been Pwned",
+      "category": "vazamentos",
+      "region": "GLOBAL",
+      "opsec": ["PASSIVO", "SEM LOGIN"],
+      "description": "Verifica se e-mails ou dominios aparecem em incidentes publicos de exposicao de dados",
+      "url": "https://haveibeenpwned.com/",
+      "url_template": null,
+      "tags": ["vazamento", "breach", "email", "credenciais"]
+    },
+    {
+      "id": "google-dork-domain",
+      "name": "Google Dork - Indexacao de Dominio",
+      "category": "buscadores-dorks",
+      "region": "GLOBAL",
+      "opsec": ["PASSIVO", "SEM LOGIN"],
+      "description": "Busca paginas e subdominios indexados publicamente sem tocar no servidor alvo",
+      "url": "https://www.google.com/",
+      "url_template": "https://www.google.com/search?q=site%3A{target}",
+      "tags": ["dork", "google", "indexacao", "subdominio", "passivo"]
+    }
+  ]
+}
